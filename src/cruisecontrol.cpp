@@ -7,9 +7,9 @@
 //
 // Code generated for Simulink model 'cruisecontrol'.
 //
-// Model version                  : 1.36
+// Model version                  : 1.37
 // Simulink Coder version         : 25.2 (R2025b) 28-Jul-2025
-// C/C++ source code generated on : Wed Mar 25 10:52:36 2026
+// C/C++ source code generated on : Wed Mar 25 11:48:05 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Generic->Unspecified (assume 32-bit Generic)
@@ -91,9 +91,9 @@ void cruisecontrol_initialize(void)
   {
     int32_T i;
     char_T b_zeroDelimTopic_0[16];
-    char_T b_zeroDelimTopic[12];
+    char_T b_zeroDelimTopic[15];
     char_T b_zeroDelimTopic_1[10];
-    static const char_T b_zeroDelimTopic_2[12] = "v_ref_float";
+    static const char_T b_zeroDelimTopic_2[15] = "acc/set_speed2";
     static const char_T b_zeroDelimTopic_3[16] = "car/state/vel_x";
     static const char_T b_zeroDelimTopic_4[10] = "cmd_accel";
 
@@ -101,7 +101,7 @@ void cruisecontrol_initialize(void)
     // Start for MATLABSystem: '<S4>/SourceBlock'
     cruisecontrol_DW.obj_k.matlabCodegenIsDeleted = false;
     cruisecontrol_DW.obj_k.isInitialized = 1;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < 15; i++) {
       b_zeroDelimTopic[i] = b_zeroDelimTopic_2[i];
     }
 

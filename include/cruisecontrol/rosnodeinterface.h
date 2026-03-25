@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'cruisecontrol'.
 //
-// Model version                  : 1.36
+// Model version                  : 1.37
 // Simulink Coder version         : 25.2 (R2025b) 28-Jul-2025
-// C/C++ source code generated on : Wed Mar 25 10:52:42 2026
+// C/C++ source code generated on : Wed Mar 25 11:48:22 2026
 //
 
 #ifndef _ROS_MATLAB_NODEINTERFACE_
