@@ -7,9 +7,9 @@
 //
 // Code generated for Simulink model 'cruisecontrol'.
 //
-// Model version                  : 1.40
+// Model version                  : 1.42
 // Simulink Coder version         : 25.2 (R2025b) 28-Jul-2025
-// C/C++ source code generated on : Wed Mar 25 13:23:23 2026
+// C/C++ source code generated on : Wed Mar 25 15:37:15 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Generic->Unspecified (assume 32-bit Generic)
@@ -36,6 +36,7 @@ void cruisecontrol_step(void)
   SL_Bus_cruisecontrol_std_msgs_Float64 rtb_BusAssignment1;
   SL_Bus_cruisecontrol_std_msgs_Float64 rtb_SourceBlock_o2_j_0;
   SL_Bus_cruisecontrol_std_msgs_Int16 rtb_SourceBlock_o2_0;
+  real_T u0;
   boolean_T b_varargout_1;
 
   // Outputs for Atomic SubSystem: '<Root>/Subscribe2'
@@ -72,14 +73,25 @@ void cruisecontrol_step(void)
   // End of Outputs for SubSystem: '<S3>/Enabled Subsystem'
   // End of Outputs for SubSystem: '<Root>/Subscribe1'
 
-  // BusAssignment: '<Root>/Bus Assignment1' incorporates:
-  //   DataTypeConversion: '<Root>/Data Type Conversion'
-  //   Gain: '<Root>/kph to m//s'
-  //   Gain: '<S5>/Gain'
+  // Gain: '<S5>/Gain' incorporates:
   //   Sum: '<S5>/Subtract'
 
-  rtb_BusAssignment1.Data = (0.277778 * static_cast<real_T>
-    (cruisecontrol_B.In1.Data) - cruisecontrol_B.In1_b.Data) * 0.8;
+  u0 = (static_cast<real_T>(cruisecontrol_B.In1.Data) -
+        cruisecontrol_B.In1_b.Data) * 0.8;
+
+  // Saturate: '<Root>/min//max 1.5//-3.0'
+  if (u0 > 1.5) {
+    // BusAssignment: '<Root>/Bus Assignment1'
+    rtb_BusAssignment1.Data = 1.5;
+  } else if (u0 < -3.0) {
+    // BusAssignment: '<Root>/Bus Assignment1'
+    rtb_BusAssignment1.Data = -3.0;
+  } else {
+    // BusAssignment: '<Root>/Bus Assignment1'
+    rtb_BusAssignment1.Data = u0;
+  }
+
+  // End of Saturate: '<Root>/min//max 1.5//-3.0'
 
   // Outputs for Atomic SubSystem: '<Root>/Publish1'
   // MATLABSystem: '<S2>/SinkBlock'
