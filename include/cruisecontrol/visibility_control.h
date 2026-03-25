@@ -28,5 +28,5 @@
   #define CRUISECONTROL_PUBLIC_TYPE
 #endif
 #endif  // CRUISECONTROL__VISIBILITY_CONTROL_H_
-// Generated 07-Jan-2026 15:46:00
+// Generated 25-Mar-2026 10:52:44
 // Copyright 2019-2020 The MathWorks, Inc.

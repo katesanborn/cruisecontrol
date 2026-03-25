@@ -7,9 +7,9 @@
 //
 // Code generated for Simulink model 'cruisecontrol'.
 //
-// Model version                  : 1.34
+// Model version                  : 1.36
 // Simulink Coder version         : 25.2 (R2025b) 28-Jul-2025
-// C/C++ source code generated on : Wed Jan  7 15:45:55 2026
+// C/C++ source code generated on : Wed Mar 25 10:52:36 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Generic->Unspecified (assume 32-bit Generic)
@@ -25,13 +25,14 @@
 
 // Block signals (default storage)
 struct B_cruisecontrol_T {
-  SL_Bus_cruisecontrol_std_msgs_Float64 In1;// '<S5>/In1'
+  SL_Bus_cruisecontrol_std_msgs_Float64 In1;// '<S7>/In1'
+  SL_Bus_cruisecontrol_std_msgs_Float64 In1_b;// '<S6>/In1'
 };
 
 // Block states (default storage) for system '<Root>'
 struct DW_cruisecontrol_T {
-  ros_slros_internal_block_GetP_T obj; // '<Root>/Get Parameter1'
-  ros_slroscpp_internal_block_P_T obj_a;// '<S2>/SinkBlock'
+  ros_slroscpp_internal_block_P_T obj; // '<S2>/SinkBlock'
+  ros_slroscpp_internal_block_S_T obj_k;// '<S4>/SourceBlock'
   ros_slroscpp_internal_block_S_T obj_p;// '<S3>/SourceBlock'
 };
 
@@ -116,8 +117,10 @@ extern volatile boolean_T runModel;
 //  '<S1>'   : 'cruisecontrol/Blank Message1'
 //  '<S2>'   : 'cruisecontrol/Publish1'
 //  '<S3>'   : 'cruisecontrol/Subscribe1'
-//  '<S4>'   : 'cruisecontrol/Subsystem Reference'
-//  '<S5>'   : 'cruisecontrol/Subscribe1/Enabled Subsystem'
+//  '<S4>'   : 'cruisecontrol/Subscribe2'
+//  '<S5>'   : 'cruisecontrol/Subsystem Reference'
+//  '<S6>'   : 'cruisecontrol/Subscribe1/Enabled Subsystem'
+//  '<S7>'   : 'cruisecontrol/Subscribe2/Enabled Subsystem'
 
 #endif                                 // cruisecontrol_h_
 
