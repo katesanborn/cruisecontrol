@@ -12,7 +12,7 @@ extern const std::string SLROSNodeName;
 extern SimulinkSubscriber<std_msgs::Float64, SL_Bus_cruisecontrol_std_msgs_Float64> Sub_cruisecontrol_53;
 
 // For Block cruisecontrol/Subscribe2
-extern SimulinkSubscriber<std_msgs::Float64, SL_Bus_cruisecontrol_std_msgs_Float64> Sub_cruisecontrol_98;
+extern SimulinkSubscriber<std_msgs::Int16, SL_Bus_cruisecontrol_std_msgs_Int16> Sub_cruisecontrol_98;
 
 // For Block cruisecontrol/Publish1
 extern SimulinkPublisher<std_msgs::Float64, SL_Bus_cruisecontrol_std_msgs_Float64> Pub_cruisecontrol_49;

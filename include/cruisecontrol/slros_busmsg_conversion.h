@@ -3,12 +3,16 @@
 
 #include <ros/ros.h>
 #include <std_msgs/Float64.h>
+#include <std_msgs/Int16.h>
 #include "cruisecontrol_types.h"
 #include "slros_msgconvert_utils.h"
 
 
 void convertFromBus(std_msgs::Float64* msgPtr, SL_Bus_cruisecontrol_std_msgs_Float64 const* busPtr);
 void convertToBus(SL_Bus_cruisecontrol_std_msgs_Float64* busPtr, std_msgs::Float64 const* msgPtr);
+
+void convertFromBus(std_msgs::Int16* msgPtr, SL_Bus_cruisecontrol_std_msgs_Int16 const* busPtr);
+void convertToBus(SL_Bus_cruisecontrol_std_msgs_Int16* busPtr, std_msgs::Int16 const* msgPtr);
 
 
 #endif

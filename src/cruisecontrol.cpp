@@ -7,9 +7,9 @@
 //
 // Code generated for Simulink model 'cruisecontrol'.
 //
-// Model version                  : 1.37
+// Model version                  : 1.40
 // Simulink Coder version         : 25.2 (R2025b) 28-Jul-2025
-// C/C++ source code generated on : Wed Mar 25 11:48:05 2026
+// C/C++ source code generated on : Wed Mar 25 13:23:23 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Generic->Unspecified (assume 32-bit Generic)
@@ -34,7 +34,8 @@ RT_MODEL_cruisecontrol_T *const cruisecontrol_M = &cruisecontrol_M_;
 void cruisecontrol_step(void)
 {
   SL_Bus_cruisecontrol_std_msgs_Float64 rtb_BusAssignment1;
-  SL_Bus_cruisecontrol_std_msgs_Float64 rtb_SourceBlock_o2_0;
+  SL_Bus_cruisecontrol_std_msgs_Float64 rtb_SourceBlock_o2_j_0;
+  SL_Bus_cruisecontrol_std_msgs_Int16 rtb_SourceBlock_o2_0;
   boolean_T b_varargout_1;
 
   // Outputs for Atomic SubSystem: '<Root>/Subscribe2'
@@ -56,7 +57,7 @@ void cruisecontrol_step(void)
 
   // Outputs for Atomic SubSystem: '<Root>/Subscribe1'
   // MATLABSystem: '<S3>/SourceBlock'
-  b_varargout_1 = Sub_cruisecontrol_53.getLatestMessage(&rtb_SourceBlock_o2_0);
+  b_varargout_1 = Sub_cruisecontrol_53.getLatestMessage(&rtb_SourceBlock_o2_j_0);
 
   // Outputs for Enabled SubSystem: '<S3>/Enabled Subsystem' incorporates:
   //   EnablePort: '<S6>/Enable'
@@ -64,7 +65,7 @@ void cruisecontrol_step(void)
   // Start for MATLABSystem: '<S3>/SourceBlock'
   if (b_varargout_1) {
     // SignalConversion generated from: '<S6>/In1'
-    cruisecontrol_B.In1_b = rtb_SourceBlock_o2_0;
+    cruisecontrol_B.In1_b = rtb_SourceBlock_o2_j_0;
   }
 
   // End of Start for MATLABSystem: '<S3>/SourceBlock'
@@ -72,11 +73,13 @@ void cruisecontrol_step(void)
   // End of Outputs for SubSystem: '<Root>/Subscribe1'
 
   // BusAssignment: '<Root>/Bus Assignment1' incorporates:
+  //   DataTypeConversion: '<Root>/Data Type Conversion'
+  //   Gain: '<Root>/kph to m//s'
   //   Gain: '<S5>/Gain'
   //   Sum: '<S5>/Subtract'
 
-  rtb_BusAssignment1.Data = (cruisecontrol_B.In1.Data -
-    cruisecontrol_B.In1_b.Data) * 0.8;
+  rtb_BusAssignment1.Data = (0.277778 * static_cast<real_T>
+    (cruisecontrol_B.In1.Data) - cruisecontrol_B.In1_b.Data) * 0.8;
 
   // Outputs for Atomic SubSystem: '<Root>/Publish1'
   // MATLABSystem: '<S2>/SinkBlock'
@@ -91,9 +94,9 @@ void cruisecontrol_initialize(void)
   {
     int32_T i;
     char_T b_zeroDelimTopic_0[16];
-    char_T b_zeroDelimTopic[15];
+    char_T b_zeroDelimTopic[14];
     char_T b_zeroDelimTopic_1[10];
-    static const char_T b_zeroDelimTopic_2[15] = "acc/set_speed2";
+    static const char_T b_zeroDelimTopic_2[14] = "acc/set_speed";
     static const char_T b_zeroDelimTopic_3[16] = "car/state/vel_x";
     static const char_T b_zeroDelimTopic_4[10] = "cmd_accel";
 
@@ -101,7 +104,7 @@ void cruisecontrol_initialize(void)
     // Start for MATLABSystem: '<S4>/SourceBlock'
     cruisecontrol_DW.obj_k.matlabCodegenIsDeleted = false;
     cruisecontrol_DW.obj_k.isInitialized = 1;
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < 14; i++) {
       b_zeroDelimTopic[i] = b_zeroDelimTopic_2[i];
     }
 

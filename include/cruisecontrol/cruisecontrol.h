@@ -7,9 +7,9 @@
 //
 // Code generated for Simulink model 'cruisecontrol'.
 //
-// Model version                  : 1.37
+// Model version                  : 1.40
 // Simulink Coder version         : 25.2 (R2025b) 28-Jul-2025
-// C/C++ source code generated on : Wed Mar 25 11:48:05 2026
+// C/C++ source code generated on : Wed Mar 25 13:23:23 2026
 //
 // Target selection: ert.tlc
 // Embedded hardware selection: Generic->Unspecified (assume 32-bit Generic)
@@ -25,7 +25,7 @@
 
 // Block signals (default storage)
 struct B_cruisecontrol_T {
-  SL_Bus_cruisecontrol_std_msgs_Float64 In1;// '<S7>/In1'
+  SL_Bus_cruisecontrol_std_msgs_Int16 In1;// '<S7>/In1'
   SL_Bus_cruisecontrol_std_msgs_Float64 In1_b;// '<S6>/In1'
 };
 

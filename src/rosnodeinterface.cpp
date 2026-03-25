@@ -3,9 +3,9 @@
 //
 // Code generated for Simulink model 'cruisecontrol'.
 //
-// Model version                  : 1.37
+// Model version                  : 1.40
 // Simulink Coder version         : 25.2 (R2025b) 28-Jul-2025
-// C/C++ source code generated on : Wed Mar 25 11:48:22 2026
+// C/C++ source code generated on : Wed Mar 25 13:23:27 2026
 //
 
 #ifdef _MSC_VER
